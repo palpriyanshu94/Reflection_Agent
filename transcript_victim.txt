@@ -1,0 +1,204 @@
+TRANSCRIPT 2 — "Victim / Entitled / Self-Centric" Path
+────────────────────────────────────────────────────────────────
+
+Node: START (auto-advance)
+  Output: "Good evening. Before the day closes, let's sit with it
+           for a moment. No grades here — just honest looking."
+
+────────────────────────────────────────────────────────────────
+AXIS 1 — LOCUS
+────────────────────────────────────────────────────────────────
+
+Node: A1_OPEN
+  Question: "If today were a weather report, what would it be?"
+  Options:  [1] Clear skies — things went my way
+            [2] Overcast — low energy, nothing really landed
+            [3] Stormy — things kept going sideways
+            [4] Unpredictable — good patches, rough patches
+  Answer:   [3] Stormy — things kept going sideways
+
+Node: A1_D1 (decision — invisible)
+  Rule:  answer=Stormy → A1_Q_AGENCY_LOW  ✓
+
+Node: A1_Q_AGENCY_LOW
+  Question: "When things got difficult today, what was your
+             first instinct?"
+  Options:  [1] Look for what I could still control
+            [2] Wait to see if it resolved itself
+            [3] Feel the weight of what I couldn't change
+            [4] Try to push through on my own
+  Answer:   [3] Feel the weight of what I couldn't change
+
+Node: A1_D2_LOW (decision — invisible)
+  Rule:  answer=Feel the weight → A1_Q2_EXTERNAL  ✓
+  Signal recorded: (on question node)
+
+Node: A1_Q2_EXTERNAL  [signal: axis1:external]
+  Question: "Think of a moment today when something frustrated you.
+             What made it hard?"
+  Options:  [1] It depended on someone who didn't come through
+            [2] The circumstances weren't set up for success
+            [3] I didn't have what I needed to handle it
+            [4] I'm still not sure what went wrong
+  Answer:   [1] It depended on someone who didn't come through
+
+Node: A1_D3_EXT (decision — invisible)
+  Rule:  answer=It depended on someone → A1_R_EXTERNAL  ✓
+  Signal recorded: axis1:external (+1)
+
+Node: A1_R_EXTERNAL (reflection)
+  Output: "A day like 'Stormy — things kept going sideways' pulls
+           your attention outward — to what others did or didn't do,
+           to what the situation allowed or blocked. That makes sense.
+           But somewhere in there, even small, you made a call.
+           What was it? Hold that. We'll come back to it."
+
+Node: BRIDGE_1_2 (bridge — auto-advance)
+  Output: "Now let's move from how you navigated the day —
+           to what you put into it."
+
+────────────────────────────────────────────────────────────────
+AXIS 2 — ORIENTATION
+────────────────────────────────────────────────────────────────
+
+Node: A2_OPEN
+  Question: "Think about your energy today — where did most of it go?"
+  Options:  [1] Into work I cared about
+            [2] Into getting recognition or credit for what I did
+            [3] Into helping others with their work
+            [4] Into frustration about what wasn't being acknowledged
+  Answer:   [2] Into getting recognition or credit for what I did
+
+Node: A2_D1 (decision — invisible)
+  Rule:  answer=Into getting recognition → A2_Q_ENTITLEMENT  ✓
+
+Node: A2_Q_ENTITLEMENT
+  Question: "When you think about the recognition you received today
+             versus what you put in — how did it feel?"
+  Options:  [1] It felt proportionate
+            [2] I worked hard and it went mostly unnoticed
+            [3] Others got credit for things I contributed to
+            [4] I stopped expecting recognition and just did the work
+  Answer:   [3] Others got credit for things I contributed to
+
+Node: A2_D2_ENTITLE (decision — invisible)
+  Rule:  answer=Others got credit → A2_Q2_ENTITLEMENT  ✓
+
+Node: A2_Q2_ENTITLEMENT
+  Question: "When recognition didn't come — what did you do
+             with that feeling?"
+  Options:  [1] Let it go and refocused on the work
+            [2] Kept track of it — it matters that it's noticed
+            [3] Withdrew a little — why give more if it's not seen?
+            [4] Talked to someone about it
+  Answer:   [2] Kept track of it — it matters that it's noticed
+
+Node: A2_D3_ENTITLE (decision — invisible)
+  Rule:  answer=Kept track of it → A2_R_ENTITLEMENT  ✓
+  Signal recorded: axis2:entitlement (+1)
+
+Node: A2_R_ENTITLEMENT (reflection)
+  Output: "You worked hard, and you wanted that to land with someone.
+           That's not wrong — we're wired for recognition. But when
+           the ledger stays open all day, it's exhausting.
+           Worth asking: is there a version of today where you did
+           the work and closed the ledger yourself, without needing
+           anyone else to close it?"
+
+Node: BRIDGE_2_3 (bridge — auto-advance)
+  Output: "One more lens. We've looked at how you responded, and
+           what you gave. Now let's look at who was in the frame
+           with you."
+
+────────────────────────────────────────────────────────────────
+AXIS 3 — RADIUS
+────────────────────────────────────────────────────────────────
+
+Node: A3_OPEN
+  Question: "When today's biggest challenge was happening —
+             who did you think about?"
+  Options:  [1] Mostly myself — it was my problem to solve
+            [2] My team — we were all in it together
+            [3] A specific colleague who had it harder than me
+            [4] The person on the other end — customer, user,
+                whoever we're doing this for
+  Answer:   [1] Mostly myself — it was my problem to solve
+
+Node: A3_D1 (decision — invisible)
+  Rule:  answer=Mostly myself → A3_Q_SELF  ✓
+
+Node: A3_Q_SELF
+  Question: "When you solved something today — or tried to —
+             who did the outcome matter to beyond you?"
+  Options:  [1] I'm not sure — I was focused on getting it done
+            [2] It mattered to my team, even if I didn't think of
+                them in the moment
+            [3] It mattered to the end user, even though I didn't
+                see them
+            [4] Honestly, mostly just me today
+  Answer:   [4] Honestly, mostly just me today
+
+Node: A3_D2_SELF (decision — invisible)
+  Rule:  answer=Honestly, mostly just me today → A3_R_SELF  ✓
+  Signal recorded: axis3:self (+1)
+
+Node: A3_R_SELF (reflection)
+  Output: "You were in your own head today — and on a hard day,
+           that makes sense. The challenge is that the self is a
+           small frame to carry everything in. It's heavier than
+           it needs to be. Tomorrow, try picking one person whose
+           day might be different because of what you do. Just one.
+           It changes the texture of the work."
+
+────────────────────────────────────────────────────────────────
+SUMMARY
+────────────────────────────────────────────────────────────────
+
+State at summary:
+  axis1: internal=0, external=1  → dominant: external
+  axis2: contribution=0, entitlement=1  → dominant: entitlement
+  axis3: altro=0, self=1  → dominant: self
+
+Template key: external_entitlement_self
+
+Node: SUMMARY
+  Output: "Today's picture: You leaned external on agency —
+           the day felt like it was happening to you.
+           On contribution, you leaned entitlement —
+           you were tracking what you were owed.
+           On radius of concern, you were self —
+           you were mostly in your own frame.
+
+           You said the day felt like 'Stormy — things kept going
+           sideways'. That framing matters — it's where you started.
+           Where you ended up in this conversation may be a little
+           different.
+
+           Today felt heavy and unreciprocated. That's a real
+           experience — not a character flaw. But it's also a signal
+           worth listening to. What would need to change for tomorrow
+           to feel different — and which part of that is actually
+           in your hands?"
+
+Node: END
+  Output: "That's it for today. Same time tomorrow."
+
+────────────────────────────────────────────────────────────────
+HOW THIS PATH DIFFERS FROM TRANSCRIPT 1:
+  - A1_OPEN → "Stormy" (not "Unpredictable") triggers A1_Q_AGENCY_LOW
+    instead of A1_Q_AGENCY_HIGH — a completely different branch
+  - A1_R_EXTERNAL is shown (not A1_R_INTERNAL) — the reflection
+    acknowledges external focus without moralizing
+  - A2_OPEN → "recognition" route → A2_Q_ENTITLEMENT branch
+  - A3_OPEN → "Mostly myself" → A3_R_SELF reflection
+  - Summary template key is external_entitlement_self — a different
+    closing message, still not shaming, but asking the right question
+
+PATH TAKEN:
+START → A1_OPEN → A1_D1 → A1_Q_AGENCY_LOW → A1_D2_LOW →
+A1_Q2_EXTERNAL → A1_D3_EXT → A1_R_EXTERNAL → BRIDGE_1_2 →
+A2_OPEN → A2_D1 → A2_Q_ENTITLEMENT → A2_D2_ENTITLE →
+A2_Q2_ENTITLEMENT → A2_D3_ENTITLE → A2_R_ENTITLEMENT →
+BRIDGE_2_3 → A3_OPEN → A3_D1 → A3_Q_SELF → A3_D2_SELF →
+A3_R_SELF → SUMMARY → END
+────────────────────────────────────────────────────────────────

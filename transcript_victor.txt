@@ -1,0 +1,187 @@
+TRANSCRIPT 1 — "Victor / Contributing / Altrocentric" Path
+────────────────────────────────────────────────────────────────
+
+Node: START (auto-advance)
+  Output: "Good evening. Before the day closes, let's sit with it
+           for a moment. No grades here — just honest looking."
+
+────────────────────────────────────────────────────────────────
+AXIS 1 — LOCUS
+────────────────────────────────────────────────────────────────
+
+Node: A1_OPEN
+  Question: "If today were a weather report, what would it be?"
+  Options:  [1] Clear skies — things went my way
+            [2] Overcast — low energy, nothing really landed
+            [3] Stormy — things kept going sideways
+            [4] Unpredictable — good patches, rough patches
+  Answer:   [4] Unpredictable — good patches, rough patches
+
+Node: A1_D1 (decision — invisible)
+  Rule:  answer=Unpredictable → A1_Q_AGENCY_HIGH  ✓
+
+Node: A1_Q_AGENCY_HIGH
+  Question: "When something went well today, what do you think made it happen?"
+  Options:  [1] I had prepared for it
+            [2] I adjusted when it wasn't working
+            [3] It just happened to work out
+            [4] Someone else set it up well for me
+  Answer:   [2] I adjusted when it wasn't working
+
+Node: A1_D2_HIGH (decision — invisible)
+  Rule:  answer=I adjusted → A1_Q2_INTERNAL  ✓
+  Signal recorded: (none yet — signal is on the question node)
+
+Node: A1_Q2_INTERNAL  [signal: axis1:internal]
+  Question: "Think of a specific moment today where things didn't go as
+             planned. What did you do next?"
+  Options:  [1] I changed my approach
+            [2] I decided what mattered most and let the rest go
+            [3] I asked for what I needed
+            [4] I kept going and figured it out along the way
+  Answer:   [1] I changed my approach
+
+Node: A1_D3_INT (decision — invisible)
+  Rule:  answer=I changed my approach → A1_R_INTERNAL  ✓
+  Signal recorded: axis1:internal (+1)
+
+Node: A1_R_INTERNAL (reflection)
+  Output: "You said the day felt like 'Unpredictable — good patches,
+           rough patches' — and yet when it got hard, you made a move.
+           That's not luck. That's agency. You may not have controlled
+           what happened, but you controlled your response to it.
+           That's the only control that ever really counts."
+
+Node: BRIDGE_1_2 (bridge — auto-advance)
+  Output: "Now let's move from how you navigated the day —
+           to what you put into it."
+
+────────────────────────────────────────────────────────────────
+AXIS 2 — ORIENTATION
+────────────────────────────────────────────────────────────────
+
+Node: A2_OPEN
+  Question: "Think about your energy today — where did most of it go?"
+  Options:  [1] Into work I cared about
+            [2] Into getting recognition or credit for what I did
+            [3] Into helping others with their work
+            [4] Into frustration about what wasn't being acknowledged
+  Answer:   [3] Into helping others with their work
+
+Node: A2_D1 (decision — invisible)
+  Rule:  answer=Into helping others → A2_Q_CONTRIBUTION  ✓
+
+Node: A2_Q_CONTRIBUTION
+  Question: "Was there a moment today when you did something that
+             wasn't strictly your job?"
+  Options:  [1] Yes — I helped someone who was stuck
+            [2] Yes — I noticed a problem and flagged it without being asked
+            [3] Not really — I stayed in my lane today
+            [4] I'm not sure — I didn't think about it that way
+  Answer:   [1] Yes — I helped someone who was stuck
+
+Node: A2_D2_CONTRIB (decision — invisible)
+  Rule:  answer=Yes — I helped someone who was stuck → A2_Q2_CONTRIBUTION  ✓
+
+Node: A2_Q2_CONTRIBUTION
+  Question: "When you helped or gave today — what drove it?"
+  Options:  [1] I noticed someone needed it and acted
+            [2] I wanted to be seen as someone who helps
+            [3] It's just how I work — I don't think about it
+            [4] I thought it would come back to me eventually
+  Answer:   [1] I noticed someone needed it and acted
+
+Node: A2_D3_CONTRIB (decision — invisible)
+  Rule:  answer=I noticed someone needed it → A2_R_CONTRIBUTION  ✓
+  Signal recorded: axis2:contribution (+1)
+
+Node: A2_R_CONTRIBUTION (reflection)
+  Output: "There's a difference between giving because you expect
+           something back, and giving because you're the kind of
+           person who does. Today, you leaned toward the second.
+           That's not small. Most people give conditionally — and
+           then wonder why the work feels hollow."
+
+Node: BRIDGE_2_3 (bridge — auto-advance)
+  Output: "One more lens. We've looked at how you responded, and
+           what you gave. Now let's look at who was in the frame
+           with you."
+
+────────────────────────────────────────────────────────────────
+AXIS 3 — RADIUS
+────────────────────────────────────────────────────────────────
+
+Node: A3_OPEN
+  Question: "When today's biggest challenge was happening —
+             who did you think about?"
+  Options:  [1] Mostly myself — it was my problem to solve
+            [2] My team — we were all in it together
+            [3] A specific colleague who had it harder than me
+            [4] The person on the other end — customer, user,
+                whoever we're doing this for
+  Answer:   [4] The person on the other end — customer, user,
+                whoever we're doing this for
+
+Node: A3_D1 (decision — invisible)
+  Rule:  answer=The person on the other end → A3_Q_ALTRO  ✓
+
+Node: A3_Q_ALTRO
+  Question: "When you thought about that person — colleague or customer
+             — what did it do to how you approached things?"
+  Options:  [1] It made me more careful, knowing it would affect them
+            [2] It made me want to go further than I otherwise would have
+            [3] It reminded me why the work matters
+            [4] It made me feel like part of something real
+  Answer:   [3] It reminded me why the work matters
+
+Node: A3_D2_ALTRO (decision — invisible)
+  Rule:  answer=It reminded me why the work matters → A3_R_ALTRO  ✓
+  Signal recorded: axis3:altro (+1)
+
+Node: A3_R_ALTRO (reflection)
+  Output: "You thought beyond yourself today — to a colleague,
+           a customer, the person at the end of the chain.
+           That's not nothing. Maslow called it self-transcendence —
+           the point where your own needs stop being the center of
+           gravity. It's the highest form of motivation, and it's
+           quiet. Most people don't even notice when they're doing it."
+
+────────────────────────────────────────────────────────────────
+SUMMARY
+────────────────────────────────────────────────────────────────
+
+State at summary:
+  axis1: internal=1, external=0  → dominant: internal
+  axis2: contribution=1, entitlement=0  → dominant: contribution
+  axis3: altro=1, self=0  → dominant: altro
+
+Template key: internal_contribution_altro
+
+Node: SUMMARY
+  Output: "Today's picture: You leaned internal on agency —
+           you saw your choices in what happened. On contribution,
+           you leaned contribution — you focused on what you gave.
+           On radius of concern, you were altro — others were in
+           the frame with you.
+
+           You said the day felt like 'Unpredictable — good patches,
+           rough patches'. That framing matters — it's where you
+           started. Where you ended up in this conversation may be
+           a little different.
+
+           Three for three today. You owned your responses, gave
+           without keeping score, and kept others in view.
+           That's a full day. Rest."
+
+Node: END
+  Output: "That's it for today. Same time tomorrow."
+
+────────────────────────────────────────────────────────────────
+PATH TAKEN:
+START → A1_OPEN → A1_D1 → A1_Q_AGENCY_HIGH → A1_D2_HIGH →
+A1_Q2_INTERNAL → A1_D3_INT → A1_R_INTERNAL → BRIDGE_1_2 →
+A2_OPEN → A2_D1 → A2_Q_CONTRIBUTION → A2_D2_CONTRIB →
+A2_Q2_CONTRIBUTION → A2_D3_CONTRIB → A2_R_CONTRIBUTION →
+BRIDGE_2_3 → A3_OPEN → A3_D1 → A3_Q_ALTRO → A3_D2_ALTRO →
+A3_R_ALTRO → SUMMARY → END
+────────────────────────────────────────────────────────────────
